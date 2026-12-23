@@ -1,0 +1,12 @@
+.git
+.venv
+.foundation
+research_runs
+research_tuned
+mlruns
+data/raw
+data/processed
+logs
+database/*.db*
+**/__pycache__
+.pytest_cache

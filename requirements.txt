@@ -17,6 +17,8 @@ plotly==5.22.0
 # ── Machine Learning ───────────────────────────────────────
 scikit-learn==1.5.0
 joblib==1.4.2
+PyYAML>=6,<7
+psutil>=5.9,<8
 
 # ── Network Packet Capture & Analysis ─────────────────────
 scapy==2.5.0

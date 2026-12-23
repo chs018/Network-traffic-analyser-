@@ -99,9 +99,8 @@ def train_anomaly_model(
 
     # ── Step 3: Preprocess ────────────────────────────────────────────────
     preprocessor = DataPreprocessor(cfg=PreprocessConfig(test_size=0.20))
-    X_scaled, y_proc = preprocessor.fit_transform(X, y, feature_names=feature_names)
-    X_train_full, X_test, y_train_full, y_test = preprocessor.train_test_split(
-        X_scaled, y_proc
+    X_train_full, X_test, y_train_full, y_test = preprocessor.fit_transform_split(
+        X, y, feature_names=feature_names
     )
 
     # ── Step 4: Extract BENIGN-only training samples ───────────────────────

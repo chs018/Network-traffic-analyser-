@@ -1,0 +1,10 @@
+dataset: cicids2017
+provenance: public benchmark
+paths: [data/raw/cic-friday.csv]
+limit: 6000
+models: [logistic, forest, xgboost, isolation, autoencoder, gru]
+seeds: [17, 29]
+epochs: 4
+width: 16
+shap: true
+output: research_runs

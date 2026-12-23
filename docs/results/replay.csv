@@ -1,0 +1,46 @@
+dataset,policy,scenario,detector,mae,changes,detection_delay_steps,recovery_steps,false_alarms_per_observation,missed_changes,mae_change,peak_python_bytes,observations_per_second,file
+abilene,static,observed,adwin,76.65068069654592,[],[],[],,,-4.36402749559393,427694,468.66067245187634,observed-static-adwin.csv
+abilene,static,observed,page_hinkley,76.65068069654592,[],[],[],,,-4.36402749559393,409975,494.66716876692334,observed-static-page_hinkley.csv
+abilene,static,observed,ks,76.65068069654592,[],[],[],,,-4.36402749559393,423263,428.3460951323011,observed-static-ks.csv
+abilene,periodic,observed,adwin,81.72871706349329,[],[],[],,,-10.4041181606745,407910,448.9356576689672,observed-periodic-adwin.csv
+abilene,periodic,observed,page_hinkley,81.72871706349329,[],[],[],,,-10.4041181606745,430611,467.2824862324651,observed-periodic-page_hinkley.csv
+abilene,periodic,observed,ks,81.72871706349329,[],[],[],,,-10.4041181606745,436861,452.84646306297384,observed-periodic-ks.csv
+abilene,adaptive,observed,adwin,76.65068069654592,[],[],[],,,-4.36402749559393,427441,503.97193665210796,observed-adaptive-adwin.csv
+abilene,adaptive,observed,page_hinkley,76.65068069654592,[],[],[],,,-4.36402749559393,415138,543.6532296638165,observed-adaptive-page_hinkley.csv
+abilene,adaptive,observed,ks,76.65068069654592,[],[],[],,,-4.36402749559393,417991,522.5094273929643,observed-adaptive-ks.csv
+abilene,static,sudden,adwin,81.26833522446995,[269],[None],[31],0.0,1.0,2.5538712953108558,403011,500.439032796999,sudden-static-adwin.csv
+abilene,static,sudden,page_hinkley,81.26833522446995,[269],[None],[31],0.0,1.0,2.5538712953108558,419622,437.78435275199337,sudden-static-page_hinkley.csv
+abilene,static,sudden,ks,81.26833522446995,[269],[None],[31],0.0,1.0,2.5538712953108558,430539,450.67118696124174,sudden-static-ks.csv
+abilene,periodic,sudden,adwin,82.68288797881074,[269],[None],[16],0.0,1.0,-8.974635339585546,427879,510.6440456877143,sudden-periodic-adwin.csv
+abilene,periodic,sudden,page_hinkley,82.68288797881074,[269],[None],[16],0.0,1.0,-8.974635339585546,420950,507.25302598786016,sudden-periodic-page_hinkley.csv
+abilene,periodic,sudden,ks,82.68288797881074,[269],[None],[16],0.0012406947890818859,1.0,-8.974635339585546,416669,458.4453424561868,sudden-periodic-ks.csv
+abilene,adaptive,sudden,adwin,81.26833522446995,[269],[None],[31],0.0,1.0,2.5538712953108558,400552,436.29795447122996,sudden-adaptive-adwin.csv
+abilene,adaptive,sudden,page_hinkley,81.26833522446995,[269],[None],[31],0.0,1.0,2.5538712953108558,417574,469.3429658572301,sudden-adaptive-page_hinkley.csv
+abilene,adaptive,sudden,ks,81.26833522446995,[269],[None],[31],0.0,1.0,2.5538712953108558,431635,427.8147757560364,sudden-adaptive-ks.csv
+abilene,static,gradual,adwin,78.09148452144143,[269],[None],[17],0.0,1.0,-2.20549983227464,424768,464.391673687448,gradual-static-adwin.csv
+abilene,static,gradual,page_hinkley,78.09148452144143,[269],[None],[17],0.0,1.0,-2.20549983227464,418615,521.9009653369964,gradual-static-page_hinkley.csv
+abilene,static,gradual,ks,78.09148452144143,[269],[None],[17],0.0,1.0,-2.20549983227464,414267,421.94382190180016,gradual-static-ks.csv
+abilene,periodic,gradual,adwin,84.81679828420621,[269],[None],[17],0.0,1.0,-5.777736257524666,405471,366.7309841136526,gradual-periodic-adwin.csv
+abilene,periodic,gradual,page_hinkley,84.81679828420621,[269],[None],[17],0.0,1.0,-5.777736257524666,417853,366.15303178996237,gradual-periodic-page_hinkley.csv
+abilene,periodic,gradual,ks,84.81679828420621,[269],[None],[17],0.0012406947890818859,1.0,-5.777736257524666,429623,342.7137254907489,gradual-periodic-ks.csv
+abilene,adaptive,gradual,adwin,78.09148452144143,[269],[None],[17],0.0,1.0,-2.20549983227464,424167,370.79978384944854,gradual-adaptive-adwin.csv
+abilene,adaptive,gradual,page_hinkley,78.09148452144143,[269],[None],[17],0.0,1.0,-2.20549983227464,419886,455.3325800582102,gradual-adaptive-page_hinkley.csv
+abilene,adaptive,gradual,ks,78.09148452144143,[269],[None],[17],0.0,1.0,-2.20549983227464,413621,427.7235549566487,gradual-adaptive-ks.csv
+abilene,static,recurring,adwin,80.7347414118687,"[269, 538]","[None, None]","[31, 16]",0.0,2.0,1.7544723864695584,406463,446.1219218997162,recurring-static-adwin.csv
+abilene,static,recurring,page_hinkley,80.7347414118687,"[269, 538]","[None, None]","[31, 16]",0.0,2.0,1.7544723864695584,411666,425.2226681564826,recurring-static-page_hinkley.csv
+abilene,static,recurring,ks,80.7347414118687,"[269, 538]","[None, None]","[31, 16]",0.0,2.0,1.7544723864695584,428771,426.39986519967533,recurring-static-ks.csv
+abilene,periodic,recurring,adwin,86.793959216505,"[269, 538]","[None, None]","[16, 51]",0.0,2.0,-2.8156698793967223,431665,463.29800349624514,recurring-periodic-adwin.csv
+abilene,periodic,recurring,page_hinkley,86.793959216505,"[269, 538]","[None, None]","[16, 51]",0.0,2.0,-2.8156698793967223,422506,346.5846043832858,recurring-periodic-page_hinkley.csv
+abilene,periodic,recurring,ks,86.793959216505,"[269, 538]","[None, None]","[16, 51]",0.0012406947890818859,2.0,-2.8156698793967223,412832,423.187259530091,recurring-periodic-ks.csv
+abilene,adaptive,recurring,adwin,80.7347414118687,"[269, 538]","[None, None]","[31, 16]",0.0,2.0,1.7544723864695584,406632,425.79281726119655,recurring-adaptive-adwin.csv
+abilene,adaptive,recurring,page_hinkley,80.7347414118687,"[269, 538]","[None, None]","[31, 16]",0.0,2.0,1.7544723864695584,410797,439.56875795833207,recurring-adaptive-page_hinkley.csv
+abilene,adaptive,recurring,ks,80.7347414118687,"[269, 538]","[None, None]","[31, 16]",0.0,2.0,1.7544723864695584,426611,426.9845324636498,recurring-adaptive-ks.csv
+abilene,static,temporal,adwin,76.65942250710054,[269],[None],[17],0.0,1.0,-4.3509310284805025,430431,475.3714532377168,temporal-static-adwin.csv
+abilene,static,temporal,page_hinkley,76.65942250710054,[269],[None],[17],0.0,1.0,-4.3509310284805025,411845,447.46291303419343,temporal-static-page_hinkley.csv
+abilene,static,temporal,ks,76.65942250710054,[269],[None],[17],0.0012406947890818859,1.0,-4.3509310284805025,417328,432.1170863517422,temporal-static-ks.csv
+abilene,periodic,temporal,adwin,81.6767816864967,[269],[None],[17],0.0,1.0,-10.481924692011432,407869,431.60757598415165,temporal-periodic-adwin.csv
+abilene,periodic,temporal,page_hinkley,81.6767816864967,[269],[None],[17],0.0,1.0,-10.481924692011432,414398,425.2652064103018,temporal-periodic-page_hinkley.csv
+abilene,periodic,temporal,ks,81.6767816864967,[269],[None],[17],0.0037220843672456576,1.0,-10.481924692011432,428760,342.368884282431,temporal-periodic-ks.csv
+abilene,adaptive,temporal,adwin,76.65942250710054,[269],[None],[17],0.0,1.0,-4.3509310284805025,427955,370.95279456586263,temporal-adaptive-adwin.csv
+abilene,adaptive,temporal,page_hinkley,76.65942250710054,[269],[None],[17],0.0,1.0,-4.3509310284805025,416595,455.8212759588212,temporal-adaptive-page_hinkley.csv
+abilene,adaptive,temporal,ks,80.29602647333128,[269],[None],[17],0.0012406947890818859,1.0,1.0972154339395246,419314,451.82335387941185,temporal-adaptive-ks.csv

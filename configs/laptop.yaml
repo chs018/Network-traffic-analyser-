@@ -1,0 +1,15 @@
+dataset: abilene
+provenance: public benchmark
+paths: [data/processed/abilene.csv]
+limit: 4032
+windows: [15, 60]
+models: [naive, seasonal, linear, lstm, transformer]
+fusions: [none, early, intermediate, late, attention]
+seeds: [17, 29]
+split_seed: 17
+epochs: 4
+patience: 2
+batch: 128
+width: 16
+device: cpu
+output: research_runs

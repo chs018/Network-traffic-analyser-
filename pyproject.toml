@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metastream-research"
+version = "0.1.0"
+description = "Offline metadata-aware network traffic experiments"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<4", "scikit-learn>=1.5,<2", "scipy>=1.11,<2", "joblib>=1.4,<2", "PyYAML>=6,<7", "psutil>=5.9,<8"]
+
+[project.optional-dependencies]
+neural = ["torch>=2.3,<3", "xgboost>=2,<4"]
+dashboard = ["streamlit>=1.35,<2", "plotly>=5.22,<7"]
+research = ["river>=0.21,<1", "optuna>=3.6,<6", "mlflow-skinny>=2.15,<4", "sqlalchemy>=2,<3", "alembic>=1.13,<2", "shap>=0.46,<1"]
+foundation = ["chronos-forecasting>=2,<3"]
+test = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+include = ["metastream*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

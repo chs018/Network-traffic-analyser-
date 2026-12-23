@@ -1,0 +1,12 @@
+dataset: unsw_nb15
+provenance: public benchmark
+paths: [data/raw/unsw-train.csv]
+official_test: data/raw/unsw-test.csv
+limit: 4000
+models: [logistic, forest, xgboost, isolation, autoencoder, gru, tcn, transformer]
+fusions: [none, early, intermediate, late, attention]
+seeds: [17, 29]
+epochs: 4
+width: 16
+device: cpu
+output: research_runs

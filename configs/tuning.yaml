@@ -1,0 +1,12 @@
+dataset: abilene
+provenance: public benchmark
+paths: [data/processed/abilene.csv]
+limit: 4032
+windows: [15]
+models: [transformer]
+fusions: [attention]
+seeds: [17]
+epochs: 4
+trials: 3
+mlflow: true
+output: research_tuned
