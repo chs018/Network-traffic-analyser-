@@ -15,6 +15,22 @@ logs/*.log
 venv/
 env/
 .env
+.venv/
+.foundation/
+*.db-wal
+*.db-shm
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+research_runs/
+research_tuned/
+mlruns/
+data/raw/*.tgz
+data/raw/*.csv
+data/raw/chronos*/
+data/processed/abilene.*
+data/processed/geant.*
 
 # OS generated files
 .DS_Store

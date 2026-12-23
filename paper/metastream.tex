@@ -1,0 +1,75 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,graphicx,url,booktabs}
+\title{MetaStream: Metadata-Aware Deep Learning for Streaming Network Traffic Forecasting and Anomaly Detection}
+\author{\IEEEauthorblockN{Research manuscript draft}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Measurement context can help distinguish operating regimes, but context can be missing or incorrect at deployment. We evaluate this dependency on two backbone demand series and two flow benchmarks. On a 4,000-flow UNSW-NB15 holdout, early fusion averaged 0.698 macro F1 over two training seeds, falling to 0.420 when all metadata were withheld at inference. On 519 Abilene forecast origins, linear regression attained 63.87 Mbit/s mean absolute error against 70.06 for persistence. These results motivate evaluating context reliability alongside predictive performance.
+\end{abstract}
+\section{Introduction and research motivation}
+Network monitoring produces both measurements and descriptions of how they were collected. A pipeline can lose protocol state, change sampling cadence, or encounter a network with a different traffic scale. An overly optimistic evaluation can obscure these problems if features include the outcome or windows share observations across partitions. This work extends an existing offline packet-analysis application with an independently tracked prediction protocol.
+\section{Research questions}
+Does prediction-time context improve held-out performance at fixed training budget? How does this effect vary across early, intermediate, late and attention-based fusion? Which fields account for sensitivity to missingness, and do gains persist across time periods and networks?
+\section{Related work}
+CIC-IDS2017 provides labelled flows from scheduled scenarios \cite{cic}. UNSW-NB15 supports study of flow classification and statistical anomaly detection \cite{unsw,unswstats,area,dirichlet,netflow}. These decision problems differ from aggregate traffic prediction. SNDlib matrices support experiments with time-varying network demand \cite{dynamic,robust}. Transformers learn representations using attention \cite{attention}. Chronos is a pretrained forecasting model \cite{chronos}. Adaptive windowing monitors change online \cite{adwin}. SHAP and Integrated Gradients provide complementary descriptions of fitted predictors \cite{shap,ig}.
+\section{Problem formulation and methodology}
+Let $x_t$ denote aggregate demand and let $z_t$ contain context available at the forecast origin. Pair $X_t=(x_{t-L},\ldots,x_{t-1})$ with target $x_t$. The forecast is $\hat{x}_t=f_\theta(X_t,E(z_t,m_t))$, where $m_t$ indicates which fields were observed. Running means, variances, extrema, differences and volumes within the window use past observations. For classification, replace $X_t$ with a completed-flow measurement vector and use the released binary label as target.
+
+For field $j$ its token is $e_j=a_j + m_j g_j(z_j)+(1-m_j)b_j$, with field identity $a_j$, missing vector $b_j$, and numeric projection or categorical embedding $g_j$. Early fusion appends pooled tokens to every input. Intermediate fusion combines context with hidden states. Late fusion combines it with the scalar output before final prediction. Attention fusion uses temporal queries and field keys and values,
+\[
+ A=\operatorname{softmax}(QK^\top/\sqrt{d}),\qquad H'=H+AV.
+\]
+The traffic-only estimator uses the same backbone family. Neural forecasting minimises squared loss on training-standardised targets. Supervised classifiers minimise binary cross-entropy. Normal-only estimators use isolation or reconstruction scores calibrated on normal validation flows.
+\section{Datasets and experimental setup}
+Abilene and G\'EANT provide five- and fifteen-minute directed demand matrices. We sum rates in each matrix. Empty matrices and gaps interrupt sequences. The pilot uses the first 4,032 and 2,304 eligible observations, respectively. Windows are generated independently within chronological 60/20/20 partitions. All forecasts share a daily warm-up so seasonal persistence and short history lengths have matching origins.
+
+A timestamp-free CIC-IDS2017 Friday afternoon DDoS file supplies 6,000 sampled flow signatures. UNSW-NB15 supplies 4,000 sampled observations from each distributed partition after deduplication. Test cohorts contain 1,200 and 4,000 flows. The CIC export lacks eligible metadata. UNSW context includes protocol, service and state. We exclude absolute dates, endpoint identifiers and attack names from flow predictors.
+
+Training seeds are 17 and 29 with fixed splits and a four-epoch cap for scratch neural models. At inference we mask field cells at prespecified rates, shuffle metadata rows, or remove one whole field. A separate study uses three validation-only Optuna trials. We align forecast origins and resample contiguous blocks of paired absolute-loss differences.
+\section{Results and discussion}
+\begin{table}[t]
+\centering
+\caption{UNSW-NB15 macro F1 averaged over two seeds. Masking reuses each fitted checkpoint.}
+\begin{tabular}{lrr}\toprule
+Fusion & Original metadata & All fields masked\\\midrule
+None & 0.492 & ---\\
+Early & 0.698 & 0.420\\
+Intermediate & 0.594 & 0.504\\
+Late & 0.475 & 0.574\\
+Attention & 0.683 & 0.500\\\bottomrule
+\end{tabular}
+\end{table}
+
+Early fusion had the highest mean macro F1 among the scratch Transformers with observed metadata. Masking service alone reduced it to 0.518, while masking protocol alone raised it to 0.788. Shuffling context reduced it to 0.584. The effects thus depended on the field and the integration method. XGBoost using only traffic measurements reached 0.827 on the same holdout.
+
+For Abilene, the 60-minute linear model had 8.84\% lower MAE than persistence, a reduction of 6.19 Mbit/s (exploratory paired 95\% interval 2.93 to 9.38, block length eight). At this history length the scratch Transformer averaged 97.23 Mbit/s without context and 120.06 with attention. On G\'EANT, attention reduced the corresponding average from 3,011.35 to 2,308.52 Mbit/s. Persistence remained lower at 1,094.55 Mbit/s. Transfer of the G\'EANT attention model to Abilene produced large absolute errors despite matching interval length. Source scaling and extreme values complicate interpretation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{pilot.png}
+\caption{UNSW-NB15 macro F1 under independent field masking. Lines average two optimisation seeds on one holdout.}
+\end{figure}
+
+In chronological replay we evaluated three update policies and three drift detectors. An injected sudden level shift produced no matched alarm for any adaptive policy within 64 steps. A one-lag predictor can track a changed level after a transient error. This observation concerns error-based alarms under one controlled intervention.
+On the same 519 Abilene target timestamps, frozen Chronos-T5-Tiny with twelve observations of context and sampling seed 17 yielded 69.17 Mbit/s MAE and 86.48 Mbit/s RMSE. The MAE reduction against persistence was 0.89 Mbit/s (paired 95\% block-bootstrap interval $-1.92$ to $3.91$). Linear regression achieved 5.31 Mbit/s lower MAE than Chronos on this cohort.
+\section{Limitations}
+Short training budgets, two seeds and single held-out periods constrain generalisation. Timestamp-free flows share collection context within a capture. Some G\'EANT measurements are extreme. Independently simulated missingness cannot represent every collection failure. Natural changepoint labels and causal importance labels are unavailable. Timings were measured on a shared CPU. The pretrained comparison covers one sampling seed and one forecast horizon.
+\section{Conclusion and future work}
+Context improved some flow classifiers while increasing sensitivity to unavailable fields. Simple forecasting and tree baselines remained competitive or stronger in this pilot. Future work should reserve independent collection periods, model time-correlated metadata outages, investigate anomalous demand measurements and test calibration under deployment prevalence. Complete-dataset experiments with an expanded training budget remain pending.
+\begin{thebibliography}{99}
+\bibitem{cic} I. Sharafaldin, A. H. Lashkari and A. A. Ghorbani, \emph{Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization}, ICISSP, 2018.
+\bibitem{unsw} N. Moustafa and J. Slay, \emph{UNSW-NB15: A comprehensive data set for network intrusion detection systems}, MilCIS, 2015.
+\bibitem{unswstats} N. Moustafa and J. Slay, \emph{The evaluation of Network Anomaly Detection Systems: Statistical analysis of the UNSW-NB15 data set and the comparison with the KDD99 data set}, Information Security Journal, 2016.
+\bibitem{area} N. Moustafa et al., \emph{Novel Geometric Area Analysis Technique for Anomaly Detection Using Trapezoidal Area Estimation on Large-Scale Networks}, IEEE Transactions on Big Data, online 2017.
+\bibitem{dirichlet} N. Moustafa et al., \emph{Big Data Analytics for Intrusion Detection System: Statistical Decision-Making Using Finite Dirichlet Mixture Models}, Data Analytics and Decision Support for Cybersecurity, 2017.
+\bibitem{netflow} M. Sarhan, S. Layeghy, N. Moustafa and M. Portmann, \emph{NetFlow Datasets for Machine Learning-Based Network Intrusion Detection Systems}, Big Data Technologies and Applications, BDTA 2020.
+\bibitem{dynamic} F. Idzikowski et al., \emph{Dynamic routing at different layers in IP-over-WDM networks---Maximizing energy savings}, Optical Switching and Networking, 2011.
+\bibitem{robust} A. M. C. A. Koster, M. Kutschka and C. Raack, \emph{Towards Robust Network Design using Integer Linear Programming Techniques}, NGI, 2010.
+\bibitem{attention} A. Vaswani et al., \emph{Attention Is All You Need}, NeurIPS, 2017.
+\bibitem{chronos} A. F. Ansari et al., \emph{Chronos: Learning the Language of Time Series}, arXiv:2403.07815, 2024.
+\bibitem{adwin} A. Bifet and R. Gavald\`a, \emph{Learning from Time-Changing Data with Adaptive Windowing}, SIAM SDM, 2007.
+\bibitem{shap} S. M. Lundberg and S.-I. Lee, \emph{A Unified Approach to Interpreting Model Predictions}, NeurIPS, 2017.
+\bibitem{ig} M. Sundararajan, A. Taly and Q. Yan, \emph{Axiomatic Attribution for Deep Networks}, ICML, 2017.
+\end{thebibliography}
+\end{document}

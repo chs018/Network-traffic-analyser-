@@ -1,0 +1,14 @@
+dataset: abilene
+provenance: public benchmark
+paths: [data/processed/abilene.csv]
+limit: 4032
+windows: [60]
+models: [chronos]
+chronos_path: data/raw/chronos-t5-tiny
+chronos_model_id: amazon/chronos-t5-tiny
+chronos_revision: 66d386d
+runner_venv: .foundation/py314
+chronos_weights_sha256: eed458758bd8165d80f496a90bcd2cfed9f1bf7d7b08677acd64e0f7d72bdcf2
+seeds: [17]
+device: cpu
+output: research_runs

@@ -45,7 +45,7 @@ def _configure_page() -> None:
     """Apply Streamlit page-level settings from DashboardConfig."""
     dcfg = config.dashboard
     st.set_page_config(
-        page_title=dcfg.page_title,
+        page_title="MetaStream | Network Traffic Research",
         page_icon=dcfg.page_icon,
         layout=dcfg.layout,
         initial_sidebar_state=dcfg.initial_sidebar_state,
@@ -100,6 +100,11 @@ def main() -> None:
     to the Enterprise SOC Dashboard orchestrator.
     """
     _configure_page()
+    workspace = st.sidebar.selectbox("Workspace", ["MetaStream research", "NetTraffic IDS"])
+    if workspace == "MetaStream research":
+        from dashboard.research import render
+        render()
+        return
 
     # ── Initialise Infrastructure ─────────────────────────────────────────────
     dir_status = _init_directories()

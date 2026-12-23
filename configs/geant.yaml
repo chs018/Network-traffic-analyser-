@@ -1,0 +1,16 @@
+dataset: geant
+provenance: public benchmark
+paths: [data/processed/geant.csv]
+limit: 2304
+windows: [30]
+models: [naive, seasonal, linear, transformer]
+fusions: [none, attention]
+seeds: [17, 29]
+epochs: 4
+width: 16
+device: cpu
+transfer:
+  dataset: abilene
+  paths: [data/processed/abilene.csv]
+  limit: 4032
+output: research_runs

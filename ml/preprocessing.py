@@ -246,24 +246,9 @@ class DataPreprocessor:
         Returns:
             Tuple (X_train, X_test, y_train, y_test).
         """
-        X_proc, y_proc = self.fit_transform(X, y, feature_names)
-
-        # Stratified split
-        try:
-            X_train, X_test, y_train, y_test = sk_split(
-                X_proc, y_proc,
-                test_size=self._cfg.test_size,
-                random_state=self._cfg.random_state,
-                stratify=y_proc,
-            )
-        except ValueError:
-            # Fall back to non-stratified if classes too small
-            log.warning("DataPreprocessor: stratified split failed; using random split.")
-            X_train, X_test, y_train, y_test = sk_split(
-                X_proc, y_proc,
-                test_size=self._cfg.test_size,
-                random_state=self._cfg.random_state,
-            )
+        X_train, X_test, y_train, y_test = self.train_test_split(X, y.astype(int))
+        X_train, y_train = self.fit_transform(X_train, y_train, feature_names)
+        X_test = self.transform(X_test)
 
         log.info(
             "DataPreprocessor: train=%d, test=%d.",
